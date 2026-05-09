@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@700&family=Poppins:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(180deg,#bcc5b7,#aab7a1);
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+}
+
+.page{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    transition:all 1s ease;
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.3;}
+    to{opacity:1;}
+}
+
+/* TITLE */
+.start-title{
+    font-family:'Great Vibes', cursive;
+    font-size:95px;
+    color:white;
+    text-align:center;
+    line-height:1.2;
+
+    text-shadow:
+    0 0 10px rgba(255,255,255,.6),
+    0 0 20px rgba(255,182,193,.5),
+    0 10px 20px rgba(0,0,0,.3);
+
+    animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.btn{
+    margin-top:30px;
+    padding:14px 35px;
+    border:none;
+    border-radius:50px;
+    background:#fff;
+    color:#333;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:600;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#f8d7da;
+}
+
+/* PAPER */
+.paper{
+    width:100%;
+    max-width:850px;
+
+    max-height:90vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    padding:40px 25px;
+
+    border-radius:20px;
+
+    position:relative;
+
+    background:
+    linear-gradient(
+    to bottom,
+    #fffdf8,
+    #fdf4ea
+    );
+
+    border:2px solid rgba(255,255,255,.5);
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.2);
+
+    animation:zoomIn 1s ease;
+}
+
+.paper::-webkit-scrollbar{
+    width:5px;
+}
+
+.paper::-webkit-scrollbar-thumb{
+    background:#f6b3c2;
+    border-radius:10px;
+}
+
+@keyframes zoomIn{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.paper::before{
+    content:"";
+    position:absolute;
+    left:-15px;
+    top:0;
+    width:30px;
+    height:100%;
+
+    background:
+    repeating-linear-gradient(
+    to bottom,
+    #bcc5b7 0 25px,
+    transparent 25px 50px
+    );
+}
+
+.date{
+    font-size:16px;
+    color:#666;
+}
+
+.title{
+    font-family:'Caveat',cursive;
+    font-size:58px;
+    line-height:1;
+    margin-top:10px;
+    color:#111;
+}
+
+.content{
+    margin-top:30px;
+    font-size:22px;
+    line-height:2;
+    color:#444;
+    font-family:'Patrick Hand', cursive;
+    letter-spacing:1px;
+}
+
+
+.signature{
+    margin-top:40px;
+    font-size:15px;
+}
+
+.name{
+    font-family:'Caveat',cursive;
+    font-size:65px;
+    color:#000;
+}
+
+.question-box{
+    background:white;
+    width:90%;
+    max-width:500px;
+
+    padding:45px 25px;
+
+    border-radius:25px;
+    text-align:center;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.2);
+
+    animation:zoomIn 1s ease;
+
+    position:relative;
+}
+
+.question-box h1{
+    font-size:38px;
+    color:#ff4d6d;
+}
+
+.buttons{
+    margin-top:35px;
+
+    display:flex;
+    justify-content:center;
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-50px;
+    font-size:25px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:scale(.9);
+}
+
+
+@media(max-width:768px){
+
+.start-title{
+    font-size:60px;
+    padding:0 10px;
+}
+
+.paper{
+    padding:30px 20px;
+    border-radius:18px;
+}
+
+.title{
+    font-size:42px;
+}
+
+.content{
+    font-size:18px;
+    line-height:1.9;
+}
+
+.name{
+    font-size:50px;
+}
+
+.question-box h1{
+    font-size:28px;
+}
+
+.btn{
+    font-size:15px;
+    padding:12px 28px;
+}
+
+}
+
+@media(max-width:480px){
+
+.start-title{
+    font-size:48px;
+}
+
+.title{
+    font-size:36px;
+}
+
+.content{
+    font-size:17px;
+}
+
+.question-box{
+    padding:35px 20px;
+}
+
+.question-box h1{
+    font-size:24px;
+}
+
+.name{
+    font-size:42px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+
+<div class="hearts" id="hearts"></div>
+
+<div class="bg" id="bg"></div>
+
+<div class="page" id="page1">
+
+    <h1 class="start-title">
+        Happy Anniversary ❤️
+    </h1>
+
+    <button class="btn" onclick="openLetter()">
+        Lanjut 💌
+    </button>
+
+</div>
+
+<div class="page hidden" id="page2">
+
+    <div class="paper">
+
+        <div class="date">09 MEI 2026</div>
+
+        <h1 class="title">
+            DEAR AYA KU <br>
+            tersayang,
+        </h1>
+
+        <div class="content">
+
+            Hay ayaa 💖 <br><br>
+
+            Hari ini tepat 2 tahun sejak pertama kali
+            aku bilang kalau aku ingin menjadi pasanganmu.
+            Tidak terasa yaa waktu berjalan sejauh ini 🌙
+            <br><br>
+
+            Terimakasih karena selalu bertahan,
+            selalu mendengarkan,
+            selalu ada di setiap keadaan,
+            dan selalu menjadi rumah terbaik untuk aku 🤍
+            <br><br>
+
+            Banyak hal yang sudah kita lewati bersama,
+            dari bahagia, sedih, marah,
+            hingga hal kecil yang selalu aku ingat ✨
+            <br><br>
+
+            Aku berharap hubungan ini selalu dipenuhi
+            cinta, komunikasi, dan kebahagiaan.
+            Semoga kita bisa terus bersama
+            sampai waktu yang sangat lama 💕
+            <br><br>
+
+            Happy anniversary sayang ❤️
+            I love you forever.
+
+        </div>
+
+        <div class="signature">
+            Dari pasanganmu tersayang
+            <div class="name">Riyan</div>
+        </div>
+
+        <button class="btn" onclick="openQuestion()">
+            Lanjut ❤️
+        </button>
+
+    </div>
+
+</div>
+
+<div class="page hidden" id="page3">
+
+    <div class="question-box">
+
+        <h1>
+            Would you <br>
+            Love Me Forever? ❤️
+        </h1>
+
+        <div class="buttons">
+
+            <button class="btn yes" onclick="loveAccepted()">
+                Yes 💖
+            </button>
+
+            <button class="btn no" id="noBtn">
+                No? 😢
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+for(let i=0;i<100;i++){
+
+    let star=document.createElement("div");
+
+    star.className="star";
+
+    let size=Math.random()*3;
+
+    star.style.width=size+"px";
+    star.style.height=size+"px";
+
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+
+    document.getElementById("bg").appendChild(star);
+}
+
+function openLetter(){
+
+    document.getElementById("page1")
+    .classList.add("hidden");
+
+    document.getElementById("page2")
+    .classList.remove("hidden");
+}
+
+
+function openQuestion(){
+
+    document.getElementById("page2")
+    .classList.add("hidden");
+
+    document.getElementById("page3")
+    .classList.remove("hidden");
+}
+
+function loveAccepted(){
+
+    alert("YEAYYY ❤️ AKU SAYANG KAMUUU");
+
+    let nomor = "6287844089588";
+
+    let pesan = "aku sayang kamu juga ❤️";
+
+    window.location.href =
+    `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
+}
+
+const noBtn=document.getElementById("noBtn");
+
+function moveNoButton(){
+
+    noBtn.style.position="absolute";
+
+    noBtn.style.left=
+    Math.random()*70+"%";
+
+    noBtn.style.top=
+    Math.random()*70+"%";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+const emojis=['❤️','💖','💘','💕'];
+
+setInterval(()=>{
+
+    let heart=document.createElement("span");
+
+    heart.innerHTML=
+    emojis[Math.floor(Math.random()*emojis.length)];
+
+    heart.style.left=
+    Math.random()*100+"vw";
+
+    heart.style.animationDuration=
+    (Math.random()*4+4)+"s";
+
+    document.getElementById("hearts")
+    .appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+
+},300);
+
+</script>
+
+</body>
+</html>
